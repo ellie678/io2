@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3-10 학습 나눔 블로그 | IO2</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Noto Sans KR', system-ui, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+            line-height: 1.65;
+        }
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(255,255,255,0.92);
+            border-bottom: 1px solid #dfe5ef;
+            backdrop-filter: blur(14px);
+        }
+        .nav {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .brand {
+            font-weight: 800;
+            letter-spacing: 0;
+            color: #101828;
+        }
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        .nav-link {
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: #475467;
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+        .nav-link:hover { background: #edf4ff; color: #175cd3; }
+
+        .hero {
+            background:
+                linear-gradient(135deg, rgba(18, 35, 64, 0.88), rgba(23, 92, 211, 0.72)),
+                url('assets/post-01.jpeg') center 22% / cover;
+            color: #fff;
+        }
+        .hero-inner {
+            max-width: 1120px;
+            min-height: 58vh;
+            margin: 0 auto;
+            padding: 86px 20px 72px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        .eyebrow {
+            display: inline-flex;
+            width: fit-content;
+            padding: 6px 11px;
+            border: 1px solid rgba(255,255,255,0.34);
+            border-radius: 999px;
+            background: rgba(255,255,255,0.12);
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+        h1 {
+            max-width: 760px;
+            font-size: clamp(2.4rem, 5vw, 4.8rem);
+            line-height: 1.05;
+            letter-spacing: 0;
+            margin-bottom: 18px;
+        }
+        .hero-copy {
+            max-width: 700px;
+            color: rgba(255,255,255,0.88);
+            font-size: 1.08rem;
+            word-break: keep-all;
+        }
+
+        main {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 34px 20px 80px;
+        }
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 34px;
+        }
+        .summary-item {
+            background: #fff;
+            border: 1px solid #dfe5ef;
+            border-radius: 8px;
+            padding: 18px;
+        }
+        .summary-label {
+            color: #667085;
+            font-size: 0.86rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .summary-value {
+            color: #101828;
+            font-size: 1.28rem;
+            font-weight: 800;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            align-items: flex-end;
+            margin: 42px 0 18px;
+        }
+        .section-title {
+            font-size: 1.7rem;
+            line-height: 1.25;
+            color: #101828;
+        }
+        .section-desc {
+            max-width: 600px;
+            color: #667085;
+            word-break: keep-all;
+        }
+
+        .toc {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 34px;
+        }
+        .toc a {
+            display: block;
+            padding: 12px 14px;
+            border: 1px solid #dfe5ef;
+            border-radius: 8px;
+            background: #fff;
+            color: #344054;
+            font-weight: 700;
+        }
+        .toc a:hover { border-color: #84adff; color: #175cd3; }
+
+        .post-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 18px;
+        }
+        .post-card {
+            background: #fff;
+            border: 1px solid #dfe5ef;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .post-card img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            background: #e4e7ec;
+            cursor: zoom-in;
+        }
+        .post-body { padding: 18px; }
+        .post-meta {
+            color: #175cd3;
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+        .post-title {
+            font-size: 1.14rem;
+            color: #101828;
+            margin-bottom: 8px;
+        }
+        .post-desc {
+            color: #667085;
+            font-size: 0.95rem;
+            word-break: keep-all;
+        }
+        .post-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .post-button {
+            border: 1px solid #c7d7fe;
+            background: #eff4ff;
+            color: #175cd3;
+            border-radius: 8px;
+            padding: 9px 12px;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+        .post-button:hover { background: #dbeafe; }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 22px;
+            background: rgba(12, 17, 29, 0.86);
+        }
+        .modal.open { display: flex; }
+        .modal-content {
+            position: relative;
+            max-width: min(920px, 100%);
+            max-height: 94vh;
+        }
+        .modal img {
+            display: block;
+            max-width: 100%;
+            max-height: 94vh;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 8px;
+        }
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(16, 24, 40, 0.82);
+            color: #fff;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        footer {
+            border-top: 1px solid #dfe5ef;
+            color: #667085;
+            text-align: center;
+            padding: 28px 20px;
+            background: #fff;
+        }
+
+        @media (max-width: 760px) {
+            .nav { align-items: flex-start; flex-direction: column; }
+            .nav-links { justify-content: flex-start; }
+            .hero-inner { min-height: 54vh; padding-top: 68px; }
+            .summary { grid-template-columns: 1fr; }
+            .section-header { display: block; }
+            .section-desc { margin-top: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav">
+            <a class="brand" href="#top">3-10 IO2</a>
+            <div class="nav-links">
+                <a class="nav-link" href="#intro">소개</a>
+                <a class="nav-link" href="#contents">자료 목차</a>
+                <a class="nav-link" href="#posts">학습 자료</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="top">
+        <div class="hero-inner">
+            <span class="eyebrow">Class Learning Archive</span>
+            <h1>3-10 학습 나눔 블로그</h1>
+            <p class="hero-copy">친구들이 정리한 학습 자료를 한 페이지에서 빠르게 확인할 수 있도록 만든 블로그형 공유 공간입니다. 이미지를 선택하면 크게 볼 수 있습니다.</p>
+        </div>
+    </section>
+
+    <main>
+        <section class="summary" id="intro" aria-label="요약 정보">
+            <div class="summary-item">
+                <div class="summary-label">자료 수</div>
+                <div class="summary-value">12개</div>
+            </div>
+            <div class="summary-item">
+                <div class="summary-label">게시 방식</div>
+                <div class="summary-value">블로그형 HTML</div>
+            </div>
+            <div class="summary-item">
+                <div class="summary-label">대상</div>
+                <div class="summary-value">3-10 학생</div>
+            </div>
+        </section>
+
+        <section id="contents">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">자료 목차</h2>
+                    <p class="section-desc">번호를 누르면 해당 학습 자료로 바로 이동합니다.</p>
+                </div>
+            </div>
+            <div class="toc" id="toc"></div>
+        </section>
+
+        <section id="posts">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">학습 자료</h2>
+                    <p class="section-desc">각 카드는 실제 필기/정리 이미지와 간단한 설명으로 구성했습니다.</p>
+                </div>
+            </div>
+            <div class="post-list" id="post-list"></div>
+        </section>
+    </main>
+
+    <div class="modal" id="image-modal" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+        <div class="modal-content">
+            <button class="modal-close" type="button" onclick="closeModal()">×</button>
+            <img id="modal-image" src="" alt="확대된 학습 자료">
+        </div>
+    </div>
+
+    <footer>
+        3-10 학습 나눔 블로그 | IO2
+    </footer>
+
+    <script>
+        const posts = [
+            { title: '학습 자료 01', image: 'assets/post-01.jpeg', desc: '첫 번째 학습 공유 이미지입니다.' },
+            { title: '학습 자료 02', image: 'assets/post-02.jpeg', desc: '두 번째 학습 공유 이미지입니다.' },
+            { title: '학습 자료 03', image: 'assets/post-03.jpeg', desc: '세 번째 학습 공유 이미지입니다.' },
+            { title: '학습 자료 04', image: 'assets/post-04.jpeg', desc: '네 번째 학습 공유 이미지입니다.' },
+            { title: '학습 자료 05', image: 'assets/post-05.jpeg', desc: '다섯 번째 학습 공유 이미지입니다.' },
+            { title: '학습 자료 06', image: 'assets/post-06.jpeg', desc: '여섯 번째 학습 공유 이미지입니다.' },
+            { title: '학습 자료 07', image: 'assets/post-07.jpeg', desc: '일곱 번째 학습 공유 이미지입니다.' },
+            { title: '학습 자료 08', image: 'assets/post-08.jpeg', desc: '여덟 번째 학습 공유 이미지입니다.' },
+            { title: '학습 자료 09', image: 'assets/post-09.jpeg', desc: '아홉 번째 학습 공유 이미지입니다.' },
+            { title: '학습 자료 10', image: 'assets/post-10.jpeg', desc: '열 번째 학습 공유 이미지입니다.' },
+            { title: '학습 자료 11', image: 'assets/post-11.jpeg', desc: '열한 번째 학습 공유 이미지입니다.' },
+            { title: '학습 자료 12', image: 'assets/post-12.jpeg', desc: '열두 번째 학습 공유 이미지입니다.' }
+        ];
+
+        const toc = document.getElementById('toc');
+        const postList = document.getElementById('post-list');
+        const modal = document.getElementById('image-modal');
+        const modalImage = document.getElementById('modal-image');
+
+        posts.forEach((post, index) => {
+            const number = String(index + 1).padStart(2, '0');
+
+            const tocLink = document.createElement('a');
+            tocLink.href = `#post-${number}`;
+            tocLink.textContent = `${number}. ${post.title}`;
+            toc.appendChild(tocLink);
+
+            const article = document.createElement('article');
+            article.className = 'post-card';
+            article.id = `post-${number}`;
+            article.innerHTML = `
+                <img src="${post.image}" alt="${post.title}" loading="lazy" onclick="openModal('${post.image}')">
+                <div class="post-body">
+                    <div class="post-meta">Learning Note ${number}</div>
+                    <h3 class="post-title">${post.title}</h3>
+                    <p class="post-desc">${post.desc}</p>
+                    <div class="post-actions">
+                        <button class="post-button" type="button" onclick="openModal('${post.image}')">크게 보기</button>
+                    </div>
+                </div>
+            `;
+            postList.appendChild(article);
+        });
+
+        function openModal(src) {
+            modalImage.src = src;
+            modal.classList.add('open');
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+            modalImage.src = '';
+        }
+
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) closeModal();
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
